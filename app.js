@@ -42,7 +42,7 @@ app.post("/book", async (req,res)=>{
         publication : publication
     })
     res.status(201).json({
-        message : "Book detail updated successfully"
+        message : "Book detail created successfully"
     })
     
 })
