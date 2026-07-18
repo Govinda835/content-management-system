@@ -1,0 +1,105 @@
+// content management system (CMS) project start
+const express = require("express")
+const app = express()
+
+const { connectToDatabase } = require("./database/database")
+const { Book } = require("./model/bookModel")
+Book()
+
+
+
+app.use(express.json())
+
+connectToDatabase()
+
+
+
+app.get("/",(req, res)=>{
+    res.send("hello i am from home page...")
+})
+
+app.get("/contact",(req,res)=>{
+    res.json({
+        name : "Govinda Chaudhary",
+        address : "bardiya",
+        phoneNumber : 9864869949,
+        email : "chaudharygovinda835@gmail.com"
+    })
+})
+
+
+
+app.post("/book", async (req,res)=>{
+    
+    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication} = req.body
+    console.log(bookName);
+    await Book.create({
+        bookName : bookName,
+        bookPrice : bookPrice,
+        isbnNumber : isbnNumber,
+        authorName : authorName,
+        publishedAt : publishedAt,
+        publication : publication
+    })
+    res.status(201).json({
+        message : "Book detail updated successfully"
+    })
+    
+})
+
+// all read 
+app.get("/book", async (req,res)=>{
+
+   const books = await Book.find() // return array
+
+//    const name = books.map(function(book){  // practice
+//     return book.bookName
+//    })
+//    console.log(`Books Name = ${name}`); 
+    
+res.status(200).json({
+    message : "Books fetched successfully..",
+    datas : books
+})
+
+if(!books){
+    res.status(404).json({
+        message : "nothing found.. "
+    })
+}
+
+})
+
+// single read
+app.get("/book/:id", async (req,res)=>{
+   const id =  req.params.id
+   const book = await Book.findById(id) // return object garxa
+   console.log(book);
+
+   try {
+    if(!book){
+    res.status(404).json({
+        message : "nothing found (data not found).."
+    })
+   }
+   else{
+    res.status(200).json({
+    message : "single book triggered...",
+    data : book
+   })
+   }
+    
+   } catch (error) {
+    res.status(404).json({
+        message : "something went wrong (nothing found)"
+    })
+   }
+   
+  
+})
+
+const port = 3000
+app.listen(port, ()=>{
+    console.log(`The project is running on port number ${port}`);
+    
+})  

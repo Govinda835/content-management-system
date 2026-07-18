@@ -1,0 +1,10 @@
+ day 3
+ project start garim
+ folder banayim ra folder lai vs code maa run garim
+ tips = npm init 
+terminal = npm i express
+   semetric version (semVer)
+   npm i nodemon // to continues start of project
+   npm i mongoose // for the database
+
+post => body => raw 
