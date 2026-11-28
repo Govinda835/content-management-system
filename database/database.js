@@ -1,6 +1,6 @@
 const mongoose = require("mongoose")
 
-const connectionString = "mongodb+srv://chaudharygovinda835-cms:cms835@cluster0.bczggkt.mongodb.net/"
+const connectionString = "mongodb+srv://chaudharygovinda835_db_user:clG7jrme8lR3gUPE@cluster0.kcvwmxg.mongodb.net/"
 
 async function connectToDatabase (){
     try {
@@ -8,7 +8,8 @@ async function connectToDatabase (){
         console.log(`Database connected successfully...`);
         
     } catch (error) {
-        console.log(`error = `,error);  
+        console.log(`Database Connection Fail!!!`)
+        console.log(`Error = `,error);  
     }
 }
 

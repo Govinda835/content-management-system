@@ -18,6 +18,9 @@ const bookSchema = new mongoose.Schema({
     },
     publication: {
         type : String
+    },
+    language:{
+        type : String
     }
 },{timestamps : true})
 

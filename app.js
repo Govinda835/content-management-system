@@ -12,8 +12,6 @@ app.use(express.json())
 
 connectToDatabase()
 
-
-
 app.get("/",(req, res)=>{
     res.send("hello i am from home page...")
 })
@@ -31,20 +29,28 @@ app.get("/contact",(req,res)=>{
 // create 
 app.post("/book", async (req,res)=>{
     
-    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication} = req.body
+    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language} = req.body
     console.log(bookName);
-    await Book.create({
+    
+    try {
+        await Book.create({
         bookName : bookName,
         bookPrice : bookPrice,
         isbnNumber : isbnNumber,
         authorName : authorName,
         publishedAt : publishedAt,
-        publication : publication
+        publication : publication,
+        language : language,
     })
     res.status(201).json({
         message : "Book detail created successfully"
     })
-    
+    } catch (error) {
+        res.status(404).json({
+            message : "Error while adding...."
+        })
+        console.log(`Error = ${error}`)
+    }
 })
 
 // all read 
@@ -94,16 +100,23 @@ app.get("/book/:id", async (req,res)=>{
     res.status(404).json({
         message : "something went wrong (nothing found)"
     })
-   }
-   
-  
+   } 
 })
-
 
 // delete operation
 app.delete("/delete/:id", async (req, res)=>{
    const id = req.params.id
-   await Book.findByIdAndDelete(id)
+   //await Book.findByIdAndDelete(id)
+   try {
+    await Book.findByIdAndDelete(id)
+    res.status(200).json({
+        message : "Data deleted successfull..."
+    })
+   } catch (error) {
+    res.status(404).json({
+        message : "Error, Data not deleted!!!"
+    })
+   }
 })
 
 app.get("/book/:id", (req, res)=>{
