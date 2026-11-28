@@ -28,7 +28,7 @@ app.get("/contact",(req,res)=>{
 })
 
 
-
+// create 
 app.post("/book", async (req,res)=>{
     
     const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication} = req.body
@@ -61,7 +61,6 @@ res.status(200).json({
     message : "Books fetched successfully..",
     datas : books
 })
-
 if(!books){
     res.status(404).json({
         message : "nothing found.. "
@@ -73,6 +72,8 @@ if(!books){
 // single read
 app.get("/book/:id", async (req,res)=>{
    const id =  req.params.id
+   console.log(id);
+   
    const book = await Book.findById(id) // return object garxa
    console.log(book);
 
@@ -96,6 +97,18 @@ app.get("/book/:id", async (req,res)=>{
    }
    
   
+})
+
+
+// delete operation
+app.delete("/delete/:id", async (req, res)=>{
+   const id = req.params.id
+   await Book.findByIdAndDelete(id)
+})
+
+app.get("/book/:id", (req, res)=>{
+    const id = req.params.id
+    
 })
 
 const port = 3000
