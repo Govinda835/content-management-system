@@ -6,6 +6,9 @@ const { connectToDatabase } = require("./database/database")
 const { Book } = require("./model/bookModel")
 Book()
 
+//multerConfig imports
+const {multer, storage} = require('./middleware/multerConfig.js')
+const upload = multer({storage : storage})
 
 
 app.use(express.json())
@@ -27,9 +30,9 @@ app.get("/contact",(req,res)=>{
 
 
 // create 
-app.post("/book", async (req,res)=>{
+app.post("/book", upload.single("image"), async(req,res)=>{
     
-    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language} = req.body
+    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language, image} = req.body
     console.log(bookName);
     
     try {
@@ -41,6 +44,7 @@ app.post("/book", async (req,res)=>{
         publishedAt : publishedAt,
         publication : publication,
         language : language,
+        image : image,
     })
     res.status(201).json({
         message : "Book detail created successfully"

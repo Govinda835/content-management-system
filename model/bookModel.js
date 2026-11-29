@@ -21,6 +21,9 @@ const bookSchema = new mongoose.Schema({
     },
     language:{
         type : String
+    },
+    image:{
+        type : String
     }
 },{timestamps : true})
 
