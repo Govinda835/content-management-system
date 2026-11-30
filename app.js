@@ -33,8 +33,13 @@ app.get("/contact",(req,res)=>{
 app.post("/book", upload.single("image"), async(req,res)=>{
     
     const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language} = req.body
-    const filename = req.file.filename
-    console.log(bookName);
+    let fileName;
+    if(!req.file){
+        fileName = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL8uAzZabMYDSkr31EjnWIzNk4I1_Q9WZL9G_SHzC27_06CRCBx34EwVk&s"
+    }
+    else{
+        fileName = "http://localhost:3000/" + req.file.filename
+    }
     
     try {
         await Book.create({
@@ -45,7 +50,7 @@ app.post("/book", upload.single("image"), async(req,res)=>{
         publishedAt : publishedAt,
         publication : publication,
         language : language,
-        image : filename,
+        image : fileName,
     })
     res.status(201).json({
         message : "Book detail created successfully"
@@ -97,7 +102,7 @@ app.get("/book/:id", async (req,res)=>{
    else{
     res.status(200).json({
     message : "single book triggered...",
-    data : book
+    data : book,
    })
    }
     
@@ -124,10 +129,23 @@ app.delete("/book/:id", async (req, res)=>{
    }
 })
 
-app.get("/book/:id", (req, res)=>{
+// update operation
+app.patch("/book/:id", async(req, res)=>{
     const id = req.params.id
+    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language} = req.body;
+    await Book.findByIdAndUpdate(id, {
+        bookName : bookName,
+        bookPrice : bookPrice,
+        isbnNumber : isbnNumber,
+        authorName : authorName,
+        publishedAt : publishedAt,
+        publication : publication,
+        language : language,
+    })
     
+
 })
+
 
 app.use(express.static("./storage/"))
 
