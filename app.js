@@ -32,7 +32,8 @@ app.get("/contact",(req,res)=>{
 // create 
 app.post("/book", upload.single("image"), async(req,res)=>{
     
-    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language, image} = req.body
+    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language} = req.body
+    const filename = req.file.filename
     console.log(bookName);
     
     try {
@@ -44,7 +45,7 @@ app.post("/book", upload.single("image"), async(req,res)=>{
         publishedAt : publishedAt,
         publication : publication,
         language : language,
-        image : image,
+        image : filename,
     })
     res.status(201).json({
         message : "Book detail created successfully"
@@ -108,7 +109,7 @@ app.get("/book/:id", async (req,res)=>{
 })
 
 // delete operation
-app.delete("/delete/:id", async (req, res)=>{
+app.delete("/book/:id", async (req, res)=>{
    const id = req.params.id
    //await Book.findByIdAndDelete(id)
    try {
@@ -127,6 +128,8 @@ app.get("/book/:id", (req, res)=>{
     const id = req.params.id
     
 })
+
+app.use(express.static("./storage/"))
 
 const port = 3000
 app.listen(port, ()=>{
