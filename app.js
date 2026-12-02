@@ -10,8 +10,9 @@ Book()
 const {multer, storage} = require('./middleware/multerConfig.js')
 const upload = multer({storage : storage})
 
-
 app.use(express.json())
+
+const fs = require("fs")
 
 connectToDatabase()
 
@@ -119,6 +120,14 @@ app.delete("/book/:id", upload.single("image"), async (req, res)=>{
    //await Book.findByIdAndDelete(id)
    const oldDatas = await Book.findById(id)
    console.log(oldDatas)
+   const oldImagePath = oldDatas.image
+   const imagePath = "http://localhost:3000/".length
+   const originalImagePath = oldImagePath.slice(imagePath)
+   fs.unlink("./storage/"+originalImagePath, (err)=>{
+    if(err){
+        console.log("error deleting image",err)
+    }
+   })
    try {
     await Book.findByIdAndDelete(id)
     res.status(200).json({
