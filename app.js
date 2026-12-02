@@ -114,9 +114,11 @@ app.get("/book/:id", async (req,res)=>{
 })
 
 // delete operation
-app.delete("/book/:id", async (req, res)=>{
+app.delete("/book/:id", upload.single("image"), async (req, res)=>{
    const id = req.params.id
    //await Book.findByIdAndDelete(id)
+   const oldDatas = await Book.findById(id)
+   console.log(oldDatas)
    try {
     await Book.findByIdAndDelete(id)
     res.status(200).json({
@@ -130,21 +132,32 @@ app.delete("/book/:id", async (req, res)=>{
 })
 
 // update operation
-app.patch("/book/:id", async(req, res)=>{
-    const id = req.params.id
-    const {bookName, bookPrice, isbnNumber, authorName, publishedAt, publication, language} = req.body;
-    await Book.findByIdAndUpdate(id, {
-        bookName : bookName,
-        bookPrice : bookPrice,
-        isbnNumber : isbnNumber,
-        authorName : authorName,
-        publishedAt : publishedAt,
-        publication : publication,
-        language : language,
-    })
-    
 
+app.patch('/book/:id', upload.single("image"), async (req, res)=>{
+    const id = req.params.id // kun book update garne id ho yo
+    const {bookName, bookPrice, authorName, publishedAt, publication, isbnNumber} = req.body
+    const oldDatas = await Book.findById(id)
+    console.log(oldDatas)
+    const oldImage = oldDatas.image
+    const imageLength = "http://localhost:3000/".length
+    //console.log(imageLength)
+    const originalImageLength = oldImage.slice(imageLength)
+    //console.log(oldImage)
+    console.log(originalImageLength)
+    await Book.findByIdAndUpdate(id,{
+        bookName,
+        bookPrice, 
+        authorName,
+        publishedAt,
+        publication, 
+        isbnNumber,
+    })
+   res.status(200).json({
+    message : "Book updated successfully..."
+   })
 })
+
+
 
 
 app.use(express.static("./storage/"))
