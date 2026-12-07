@@ -28,8 +28,6 @@ app.get("/contact",(req,res)=>{
         email : "chaudharygovinda835@gmail.com"
     })
 })
-
-
 // create 
 app.post("/book", upload.single("image"), async(req,res)=>{
     
@@ -144,15 +142,22 @@ app.delete("/book/:id", upload.single("image"), async (req, res)=>{
 
 app.patch('/book/:id', upload.single("image"), async (req, res)=>{
     const id = req.params.id // kun book update garne id ho yo
-    const {bookName, bookPrice, authorName, publishedAt, publication, isbnNumber} = req.body
+    const {bookName, bookPrice, authorName, publishedAt, publication, isbnNumber, language} = req.body
     const oldDatas = await Book.findById(id)
-    console.log(oldDatas)
-    const oldImage = oldDatas.image
-    const imageLength = "http://localhost:3000/".length
-    //console.log(imageLength)
-    const originalImageLength = oldImage.slice(imageLength)
-    //console.log(oldImage)
-    console.log(originalImageLength)
+   if(req.file){
+    const oldImagePath = oldDatas.image
+    const localHostUrl = "http://localhost:3000/".length
+    const originalImagePath = oldImagePath.slice(localHostUrl)
+    fs.unlink(`./storage/${originalImagePath}`,(err)=>{
+        if(err){
+            console.log(`Error = ${err}`)
+        }
+        else{
+            console.log("File updated successfully...")
+        }
+    })
+    fileName = "http://localhost:3000/" + req.file.filename
+   }
     await Book.findByIdAndUpdate(id,{
         bookName,
         bookPrice, 
@@ -160,14 +165,13 @@ app.patch('/book/:id', upload.single("image"), async (req, res)=>{
         publishedAt,
         publication, 
         isbnNumber,
+        language,
+        image : fileName
     })
    res.status(200).json({
     message : "Book updated successfully..."
    })
 })
-
-
-
 
 app.use(express.static("./storage/"))
 
@@ -176,3 +180,6 @@ app.listen(port, ()=>{
     console.log(`The project is running on port number ${port}`);
     
 })  
+
+
+
